@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya FXLab | Next-Gen Video Editor</title>
+    <style>
+        /* Modern CSS Variables */
+        :root {
+            --bg-color: #080a0f;
+            --card-bg: rgba(22, 27, 34, 0.6);
+            --border-color: rgba(0, 242, 254, 0.2);
+            --primary-glow: #00f2fe;
+            --secondary-glow: #4facfe;
+            --accent-pink: #ff007f;
+            --text-color: #f0f6fc;
+            --text-sub: #8b949e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 254, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 127, 0.08) 0%, transparent 40%);
+        }
+
+        /* Glowing Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            background: rgba(8, 10, 15, 0.8);
+            border-bottom: 1px solid var(--border-color);
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary-glow), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(0, 242, 254, 0.3);
+            letter-spacing: 1px;
+        }
+
+        /* Glassmorphic Button */
+        .btn-nav {
+            padding: 10px 22px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav:hover {
+            background: var(--primary-glow);
+            color: #000;
+            box-shadow: 0 0 15px var(--primary-glow);
+            border-color: var(--primary-glow);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 20px 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            color: var(--primary-glow);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: clamp(36px, 6vw, 65px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 15px;
+            background: linear-gradient(180deg, #ffffff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h2 {
+            font-size: clamp(20px, 3vw, 32px);
+            color: var(--primary-glow);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--text-sub);
+            max-width: 650px;
+            margin: 0 auto 35px;
+            line-height: 1.6;
+        }
+
+        /* Neon Primary Button */
+        .btn-insta-main {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
+            color: white;
+            padding: 16px 36px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(220, 39, 67, 0.4);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .btn-insta-main:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(220, 39, 67, 0.6);
+        }
+
+        /* Section Headers */
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 800;
+            margin: 80px 0 40px;
+            background: linear-gradient(45deg, #fff, var(--primary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Portfolio Cards Grid */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            transition: 0.5s;
+        }
+
+        .glass-card:hover::before {
+            left: 100%;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-glow);
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.15);
+        }
+
+        .glass-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .glass-card p {
+            color: var(--text-sub);
+            font-size: 15px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .card-btn {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(0, 242, 254, 0.08);
+            color: var(--primary-glow);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .card-btn:hover {
+            background: var(--primary-glow);
+            color: #000;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .service-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .service-box:hover {
+            border-color: var(--accent-pink);
+            transform: translateY(-5px);
+        }
+
+        .service-box .icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .service-box h4 {
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 8px;
+        }
+
+        .service-box p {
+            font-size: 14px;
+            color: var(--text-sub);
+        }
+
+        /* Glowing Footer */
+        footer {
+            margin-top: 100px;
+            padding: 80px 20px 40px;
+            background: linear-gradient(180deg, transparent 0%, rgba(0, 242, 254, 0.03) 100%);
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        footer h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            color: var(--text-sub);
+            margin-bottom: 25px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Aditya FXLab</div>
+        <a href="https://instagram.com/yadav_jii_aditya__18" target="_blank" class="btn-nav">Instagram</a>
+    </header>
+
+    <section class="hero">
+        <span class="badge">🔥 CREATIVE VIDEO EDITOR</span>
+        <h1>Welcome back to Aditya FXLab</h1>
+        <h2>Hi, I'm Aditya Yadav</h2>
+        <p>Bringing your raw footage to life with cinematic edits, smooth transitions, and high-quality color grading.</p>
+        
+        <a href="https://instagram.com/yadav_jii_aditya__18" target="_blank" class="btn-insta-main">
+            <span>📩 Message for editing on Instagram</span>
+        </a>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">Featured Creations</h2>
+        <div class="portfolio-grid">
+            
+            <div class="glass-card">
+                <h3>Cinematic Showcase #1</h3>
+                <p>Advanced Sound Design, Fast-Paced Cuts & Smooth Motion VFX.</p>
+                <a href="https://www.instagram.com/reel/DZCt10Iv-Sj/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" class="card-btn">
+                    Watch Reel 1 ↗
+                </a>
+            </div>
+
+            <div class="glass-card">
+                <h3>Visual Effects #2</h3>
+                <p>High-End Color Grading, Custom Overlay FX & Dynamic Captions.</p>
+                <a href="https://www.instagram.com/reel/DYHc1atvy1P/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" class="card-btn">
+                    Watch Reel 2 ↗
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="section-title">Expertise & Skills</h2>
+        <div class="services-grid">
+            <div class="service-box">
+                <div class="icon">⚡</div>
+                <h4>Short-Form Edits</h4>
+                <p>Viral Instagram Reels & Shorts with high retention pacing.</p>
+            </div>
+            <div class="service-box">
+                <div class="icon">🎥</div>
+                <h4>Long-Form Videos</h4>
+                <p>Engaging YouTube edits, Vlogs, and Storytelling videos.</p>
+            </div>
+            <div class="service-box">
+                <div class="icon">🎨</div>
+                <h4>Color Grading</h4>
+                <p>Professional Cinematic LUTs and Color Correction.</p>
+            </div>
+            <div class="service-box">
+                <div class="icon">🔊</div>
+                <h4>Sound Design</h4>
+                <p>Immersive SFX, audio clean-up, and dynamic sound beats.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <h2>Let's Build Something Viral</h2>
+        <p>Send a direct message on Instagram to start your project!</p>
+        <a href="https://instagram.com/yadav_jii_aditya__18" target="_blank" class="btn-insta-main">
+            DM @yadav_jii_aditya__18 Now
+        </a>
+        <p style="margin-top: 50px; font-size: 13px;">
+            © Aditya FXLab. All Rights Reserved.
+        </p>
+    </footer>
+
+</body>
+</html>
